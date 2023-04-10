@@ -83,6 +83,7 @@ steps:
 1. [TemplateAnalyzer](#TemplateAnalyzer-options)
 1. [Terrascan](#Terrascan-options)
 1. [Trivy](#Trivy-options)
+1. [CredScan](#CredScan-options)
 
 ## Bandit options
 
@@ -526,3 +527,58 @@ A Simple and Comprehensive Vulnerability Scanner for Containers and other Artifa
 | ClientRemoteLocation | GDN_TRIVY_CLIENTREMOTELOCATION | URI of a Trivy server. Only works with client action. |
 | ClientServerCustomHeaders | GDN_TRIVY_CLIENTSERVERCUSTOMHEADERS | Custom headers for a Trivy server. Only works with client or server actions. |
 
+## CredScan options
+
+**Short description:**  
+A regular expression tool for finding credentials.
+
+**Long description:**  
+Secret Scanning.
+
+### CredScan gdnconfig sample (Windows defaults)
+
+```json
+{
+  "tools": [
+    {
+      "tool": {
+        "name": "CredScan",
+        "version": "Latest"
+      },
+      "arguments": {
+        "TargetDirectory": "$(Credscan.DefaultTargetDirectory)",
+        "SearcherPath": "",
+        "OutputFile": "",
+        "OutputType": "pre",
+        "BatchSize": "",
+        "SuppressAsError": "true",
+        "SuppressionsPath": "",
+        "Triage": "",
+        "Verbose": "",
+        "ConfigOverrides": "",
+        "DebugMode": "",
+        "FolderSuppression": "",
+        "Help": ""
+      }
+    }
+  ]
+}
+```
+
+### CredScan Environment Variables
+
+| Argument name | Environment variable name | Description |
+| --- | --- | --- |
+| TargetDirectory | GDN_CREDSCAN_TARGETDIRECTORY | Specifies the target directory or the tsv file to scan.|
+| SearcherPath | GDN_CREDSCAN_SEARCHERPATH | Specifies one or more full path name of the searcher definition XML or Json files separated by comma. |
+| OutputFile | GDN_CREDSCAN_OUTPUTFILE | Specifies the full path name of the output file. |
+| OutputType | GDN_CREDSCAN_OUTPUTTYPE | Specifies the output file format. |
+| BatchSize | GDN_CREDSCAN_BATCHSIZE | Specify the number of concurrent threads to be used to run Credential Scanner. |
+| SuppressAsError | GDN_CREDSCAN_SUPPRESSASERROR | Suppressed matches will be output to [-O]-matches.[-f] rather than the default suppressed output file [-O]-suppressed.[-f] [Default='False'] |
+| SuppressionsPath | GDN_CREDSCAN_SUPPRESSIONSPATH | Specifies the full path name of the suppressions json file. [Default='[-I]\CredScanSuppressions.json'] |
+| Triage | GDN_CREDSCAN_TRIAGE | Show matching details for triaging. [Default='False'] |
+| Verbose | GDN_CREDSCAN_VERBOSE | Output verbose information. [Default='False'] |
+| ConfigOverrides | GDN_CREDSCAN_CONFIGOVERRIDES | Specifies a list of CredentialScanner.config appSettings overrides (e.g. FollowDirectorySymLink=true or RegexMatchTimeoutInSeconds=60'). |
+| DebugMode | GDN_CREDSCAN_DEBUGMODE | Run in debug mode (i.e. allows folder-level suppression). [Default='False'] |
+| FolderSuppression | GDN_CREDSCAN_FOLDERSUPPRESSION | Enable folder-level suppression (only takes effect in debug mode). [Default='False'] |
+| Help | GDN_CREDSCAN_HELP | Outputs command line help information for the CredScan CLI. |
