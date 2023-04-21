@@ -77,6 +77,7 @@ steps:
 
 ## Table of contents
 
+1. [AntiMalware](#AntiMalware-options)
 1. [Bandit](#Bandit-options)
 1. [BinSkim](#BinSkim-options)
 1. [ESLint](#ESLint-options)
@@ -84,6 +85,68 @@ steps:
 1. [Terrascan](#Terrascan-options)
 1. [Trivy](#Trivy-options)
 1. [CredScan](#CredScan-options)
+
+## AntiMalware options
+
+**Short description:**  
+A command line utility for running Microsoft AntiMalware/Windows Defender tool.
+
+**Long description:**  
+This is a command line utility for running Microsoft AntiMalware/Windows Defender tool. It must be run on a local machine (or build agent) with Windows Defender already installed.
+
+<h3>AntiMalware gdnconfig sample</h3>
+
+```json
+{
+  "tools": [
+    {
+      "tool": {
+        "name": "AntiMalware",
+        "version": "Latest"
+      },
+      "arguments": {
+        "Function": "analyze",
+        "Command": "scan",
+        "ScanType": 3,
+        "ScanDirectoryOrFile": "$(WorkingDirectory)",
+        "DisableRemediation": true,
+        "BootSectorScan": "false",
+        "CommandlineArguments": "",
+        "EnableServices": "false",
+        "CollectLogsOnError": "false",
+        "ForceSignatureUpdate": "false",
+        "SignatureUpdateUsesMMPC": "false",
+        "SignatureUpdateFailureLoggerLevel": "Warning",
+        "SignatureFreshness": 3,
+        "OutdatedSignatureLoggerLevel": "Error",
+        "Output": "",
+        "LoggerLevel": "Standard"
+      }
+    }
+  ]
+}
+```
+
+<h3>AntiMalware Environment Variables</h3>
+
+| Argument name | Environment variable name | Description |
+| --- | --- | --- |
+| Function | GDN_ANTIMALWARE_FUNCTION |  |
+| Command | GDN_ANTIMALWARE_COMMAND |  |
+| ScanType | GDN_ANTIMALWARE_SCANTYPE |  |
+| ScanDirectoryOrFile | GDN_ANTIMALWARE_SCANDIRECTORYORFILE |  |
+| DisableRemediation | GDN_ANTIMALWARE_DISABLEREMEDIATION |  |
+| BootSectorScan | GDN_ANTIMALWARE_BOOTSECTORSCAN |  |
+| CommandlineArguments | GDN_ANTIMALWARE_COMMANDLINEARGUMENTS |  |
+| EnableServices | GDN_ANTIMALWARE_ENABLESERVICES |  |
+| CollectLogsOnError | GDN_ANTIMALWARE_COLLECTLOGSONERROR |  |
+| ForceSignatureUpdate | GDN_ANTIMALWARE_FORCESIGNATUREUPDATE |  |
+| SignatureUpdateUsesMMPC | GDN_ANTIMALWARE_SIGNATUREUPDATEUSESMMPC |  |
+| SignatureUpdateFailureLoggerLevel | GDN_ANTIMALWARE_SIGNATUREUPDATEFAILURELOGGERLEVEL |  |
+| SignatureFreshness | GDN_ANTIMALWARE_SIGNATUREFRESHNESS |  |
+| OutdatedSignatureLoggerLevel | GDN_ANTIMALWARE_OUTDATEDSIGNATURELOGGERLEVEL |  |
+| Output | GDN_ANTIMALWARE_OUTPUT |  |
+| LoggerLevel | GDN_ANTIMALWARE_LOGGERLEVEL |  |
 
 ## Bandit options
 
