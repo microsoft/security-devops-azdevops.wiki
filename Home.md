@@ -401,6 +401,7 @@ TemplateAnalyzer provides a simple and extensible solution to improve the securi
         "AnalyzeTemplate": "",
         "ParametersFilePath": "",
         "Verbose": "true",
+        "ReportFormat": "sarif",
         "IncludeNonSecurityRules": "true",
         "Help": ""
       }
@@ -417,6 +418,7 @@ TemplateAnalyzer provides a simple and extensible solution to improve the securi
 | AnalyzeTemplate | GDN_TEMPLATEANALYZER_ANALYZETEMPLATE | Analyzes an ARM template with the set of preconfigured rules |
 | ParametersFilePath | GDN_TEMPLATEANALYZER_PARAMETERSFILEPATH | File path of parameters file to use when scanning a template (optional) |
 | Verbose | GDN_TEMPLATEANALYZER_VERBOSE | Shows details about the analysis |
+| ReportFormat | GDN_TEMPLATEANALYZER_REPORTFORMAT | Report format (console, sarif) |
 | IncludeNonSecurityRules | GDN_TEMPLATEANALYZER_INCLUDENONSECURITYRULES | Run all the rules against the templates, including non-security rules |
 | Help | GDN_TEMPLATEANALYZER_HELP | Output command line help information for the Template BPA CLI |
 
