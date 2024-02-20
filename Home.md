@@ -105,7 +105,6 @@ steps:
 | --logger-timestamp | GDN_RUN_LOGGERTIMESTAMP | Prefix logger messages with a formatted UTC timestamp [YYYY-MM-ddTHH:mm:ss.fff]. Example [2018-03-20T21:41:59.998] Running Microsoft MSDO... |
 | --logger-show-level | GDN_RUN_LOGGERSHOWLEVEL | Prefix logger messages with the logger level name of the message [{LoggerLevel}]. Example [Warning] Microsoft MSDO partially succeeded. |
 | --logger-pipeline | GDN_RUN_LOGGERPIPELINE | Write Warnings and Errors using the Azure DevOps Pipeline Command format. |
-| --logger-actions | GDN_RUN_LOGGERACTIONS | Write Warnings and Errors using the GitHub Actions Workflow Command format. |
 | --rich-exit-code | GDN_RUN_RICHEXITCODE | Return a rich exit code. |
 
 # Supported Tool Arguments
