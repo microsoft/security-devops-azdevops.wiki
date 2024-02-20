@@ -1,6 +1,6 @@
 **Microsoft Security DevOps (MSDO)** is a command line application which integrates static analysis tools into the development cycle. MSDO installs, configures and runs the latest versions of static analysis tools (including, but not limited to, SDL/security and compliance tools). MSDO is data-driven with portable configurations that enable deterministic execution across multiple environments. For tools that output results in or MSDO can convert their results to [SARIF](https://github.com/sarif-standard), MSDO imports into a normalized file database for seamlessly reporting and responding to results across tools, such as forcing build breaks.
 
-Note: This page describes how to configure the MSDO task on Azure DevOps. For GitHub Action configuration, please see [here](https://github.com/microsoft/security-devops-action/wiki).
+Note: This page describes how to configure the MSDO task for Azure DevOps pipelines. For GitHub Action configuration, please see [here](https://github.com/microsoft/security-devops-action/wiki).
 
 # How to configure analyzers
 
