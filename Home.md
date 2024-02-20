@@ -17,35 +17,6 @@ There are a few ways configure tool inputs:
     1. Great for quick configurations in build pipelines
     1. They follow the format `[GDN_]<ToolName>_<ArgumentId>`, where `GDN_` is optional and `ToolName` and `ArgumentId` are defined by the tool integration file to (*.gdntool).
 
-<h3>How to configure tools in GitHub</h3>
-
-Tool variables can be set within [GitHub Workflows](https://docs.github.com/en/get-started/getting-started-with-git/git-workflows).
-
-They can be set as top level environment variables in the build:
-```yaml
-env:
-  <key>: '<value>'
-
-job:
-  ...
-```
-
-Or on the action itself.
-```yaml
-steps:
-- uses: microsoft/security-devops-action
-  env:
-    <key>: '<value>'
-```
-
-Here' an example action to configure the targets CLI option for eslint:
-```yaml
-steps:
-- uses: microsoft/security-devops-action
-  env:
-    eslint_targets: '**/*.js'
-```
-
 <h3>How to configure tools in Azure DevOps</h3>
 
 Tool variables can be set within [Azure Pipelines](https://docs.microsoft.com/en-us/azure/devops/pipelines/get-started/what-is-azure-pipelines?view=azure-devops).
@@ -91,6 +62,51 @@ steps:
    # artifactName: string. Optional. The name of the pipeline artifact to publish the SARIF result file to. Default: CodeAnalysisLogs*.
 ```
 *Note: The artifactName 'CodeAnalysisLogs' is required for integration with [Defender for DevOps](https://aka.ms/defender-for-devops). This default value integrates with the [SARIF Scans Tab](https://marketplace.visualstudio.com/items?itemName=sariftools.scans) viewing experience.
+
+### Environment Variables
+
+
+| Argument name | Environment variable name | Description |
+| --- | --- | --- |
+| --auto | GDN_RUN_AUTO | Automatically detect what tools are applicable and then included. |
+| --config | GDN_RUN_CONFIG | A path to a MSDO run config file that points to the tools and command line options to run. Any number of space-delimited configs may be specified. |
+| --tool | GDN_RUN_TOOL | The name of a MSDO tool or the path to a tool configuration file to run an analysis tool. The run config info will be generated using the tool configuration's required inputs defaults. Any number of space-delimited tools may be specified. |
+| --analyze-fast | GDN_RUN_ANALYZEFAST | (Optional) Fail the entire job after one analyzer failure and do not continue to run other analyzers. Default: false |
+| --break-fast | GDN_RUN_BREAKFAST | (Optional) Break will stop and return after finding the first breaking result. The --update-baseline and --export-breaking-results-to-file options are incompatible with this option. Default: false |
+| --break-tool | GDN_RUN_BREAKTOOL | A filter in the format toolName:severity that will restrict break to specified tools only. Any number of space-delimited tool:severity pairs may be specified. |
+| --no-baseline | GDN_RUN_NOBASELINE | Will not allow the use of any baselines including the default baseline (in the .gdn/.gdnbaselines file). Default is false. |
+| --baseline | GDN_RUN_BASELINE | The baseline(s) to use for the break method. Any number of space-delimited baselines may be specified. Any baselined (and un-expired) results will not cause a break. |
+| --baseline-file | GDN_RUN_BASELINEFILE | The baseline file(s) to load baselines from. Use absolute paths, or file names(under the Processed Results Folder). Multiple entries supported. Extension can be ommited (will always be set to gdnbaseline). If --baseline is used but not --baseline-file, the default baseline file will be used (.gdnbaselines under the .gdn folder). |
+| --no-suppressions | GDN_RUN_NOSUPPRESSIONS | Will not allow the use of any suppressions including the default suppression set (in the .gdn/.gdnsuppress file). Default is false. |
+| --disregard-tool-suppressions | GDN_RUN_DISREGARDTOOLSUPPRESSIONS | Will disregard suppressions recorded by the tools in the result logs. This system is independent of MSDO suppressions. Default is false. |
+| --suppression-set | GDN_RUN_SUPPRESSIONSET | The suppression set(s) to use for the break method.  Any number of space-delimited suppresion sets may be specified. Any suppresed (and un-expired) results will not cause a break. |
+| --suppression-file | GDN_RUN_SUPPRESSIONFILE | The suppression file(s) to load suppressions from. Use absolute paths, or file names(under the Processed Results Folder). Multiple entries supported. Extension can be ommited (will always be set to gdnsuppress). If --suppression-set is used but not --suppression-file, the default suppression file will be used (.gdnsuppress under the .gdn folder). |
+| --disable-flighting | GDN_RUN_DISABLEFLIGHTING | Disable flighting of rules. In-flight rules will show a message but will not break. When this option is enabled, all rules will break as usual. |
+| --preview-flighting | GDN_RUN_PREVIEWFLIGHTING | Preview rules behavior on a specific date. In flight rules will break if specified date is set after expiration date. Format ISO-8601 yyyy-mm-dd |
+| --policy | GDN_RUN_POLICY | The name of the policy to install and use. |
+| --policy-file-path | GDN_RUN_POLICYFILEPATH | The file path to a MSDO Policy file to use. |
+| --min-severity | GDN_RUN_MINSEVERITY | The name of the minimum severity level to break on. Any results in this severity or ranked as more severe will cause a break. |
+| --update-baseline | GDN_RUN_UPDATEBASELINE | (Alias for --output-baseline) Specify the name of a baseline to be created or updated with the breaking results. If update-baseline-file is not specified, then the file .gdnbaselines(under the .gdn folder) will be used.This does not affect the return value of break.The --fast option prevents this option. |
+| --output-baseline | GDN_RUN_OUTPUTBASELINE | (Alias for --update-baseline) Specify the name of a baseline to be created or updated with the breaking results. If output-baseline-file is not specified, then the file .gdnbaselines(under the .gdn folder) will be used. This does not affect the return value of break. The --fast option prevents this option. |
+| --output-baseline-file | GDN_RUN_OUTPUTBASELINEFILE | Specify the name or full path of a baseline file to create/update a baseline with the breaking results. If output-baseline is not specified, the name 'default' will be used. This does not affect the return value of break. The --fast option prevents this option. |
+| --output-suppression-set | GDN_RUN_OUTPUTSUPPRESSIONSET | Specify the name of a suppression set to be created or updated with the breaking results. If output-suppression-file is not specified, then the file .gdnsuppress(under the .gdn folder) will be used. This does not affect the return value of break. The --fast option prevents this option. |
+| --output-suppression-file | GDN_RUN_OUTPUTSUPPRESSIONFILE | Specify the name or full path of a suppression file to create/update a suppression set with the breaking results. If output-suppression-set is not specified, the name 'default' will be used. This does not affect the return value of break. The --fast option prevents this option. |
+| --export-breaking-results-to-file | GDN_RUN_EXPORTBREAKINGRESULTSTOFILE | Exports the breaking results to a file. Format is determined from the extension. Available formats: csv, tsv, html, sarif. For any other extension, sarif format will be chosen. If this option isn't set, export goes to the logger. The --fast option prevents all exporting. |
+| --target-root | GDN_RUN_TARGETROOT | The possible root folder of your scan targets. Any number of space-delimited paths may be specified. Process will use these paths to calculate the relative path of your targets. The shortest relative path will be chosen. The relative path is used as part of the signature that allows the unique identification of results. |
+| --languages | GDN_RUN_LANGUAGES | Only run applicable tools for the specified languages. Any number of space-delimited languages may be specified. |
+| --categories | GDN_RUN_CATEGORIES | Only run applicable tools of the specified category: secrets, code, artifacts, IaC, containers. Any number of space-delimited categories may be specified. |
+| --github | GDN_RUN_GITHUB | When outputting a SARIF file, make the SARIF compliant with GitHub's code scanning requirements |
+| --save-command-options | GDN_RUN_SAVECOMMANDOPTIONS | Will save options used to run commands (break, run, analyze and publish are supported) in .gdn/o folder for purpose of configuration validation. Default: false |
+| --working-directory | GDN_RUN_WORKINGDIRECTORY | The working directory from which to execute MSDO. |
+| --settings-file | GDN_RUN_SETTINGSFILE | Path to the settings file to use. This will override all other global or local settings. |
+| --logger | GDN_RUN_LOGGER | The name of the loggers to use. Values: Console, File. File requires --logger-filepath to be set one or more times. |
+| --logger-filepath | GDN_RUN_LOGGERFILEPATH | One or more file paths to write log output to. Does not require --logger file to work. |
+| --logger-level | GDN_RUN_LOGGERLEVEL | Sets the minimum log output level that will be printed to console. Values: Trace, Verbose, Standard, Warning, Error. |
+| --logger-timestamp | GDN_RUN_LOGGERTIMESTAMP | Prefix logger messages with a formatted UTC timestamp [YYYY-MM-ddTHH:mm:ss.fff]. Example [2018-03-20T21:41:59.998] Running Microsoft MSDO... |
+| --logger-show-level | GDN_RUN_LOGGERSHOWLEVEL | Prefix logger messages with the logger level name of the message [{LoggerLevel}]. Example [Warning] Microsoft MSDO partially succeeded. |
+| --logger-pipeline | GDN_RUN_LOGGERPIPELINE | Write Warnings and Errors using the Azure DevOps Pipeline Command format. |
+| --logger-actions | GDN_RUN_LOGGERACTIONS | Write Warnings and Errors using the GitHub Actions Workflow Command format. |
+| --rich-exit-code | GDN_RUN_RICHEXITCODE | Return a rich exit code. |
 
 # Supported Tool Arguments
 ## Table of contents
