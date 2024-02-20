@@ -4,50 +4,6 @@ Note: This page describes how to configure the MSDO task for Azure DevOps pipeli
 
 # How to Configure the Microsoft Security DevOps (MSDO) Task
 
-<h3>Tool options</h3>
-
-This section contains all of the direct input options to tools (aka. analyzers).
-
-There are a few ways configure tool inputs:
-
-1. Creating a **\*.gdnconfig file** to save configurations
-    1. Great for reuse between team members and local/remote runs
-    1. Can save multiple tool configurations in a single file to run all configurations. See the tool arguments section for additional details on defining .gdnconfig files.
-1. Using **environment variables**
-    1. Great for quick configurations in build pipelines
-    1. They follow the format `[GDN_]<ToolName>_<ArgumentId>`, where `GDN_` is optional and `ToolName` and `ArgumentId` are defined by the tool integration file to (*.gdntool). The MSDO configuration section outlines supported environment variables.
-
-[MSDO](https://learn.microsoft.com/azure/defender-for-cloud/azure-devops-extension) will run all applicable analyzers configured in the policy. By default, this action runs the `azuredevops` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target.
-
-<h3>How to configure tools in Azure DevOps</h3>
-
-Tool variables can be set within [Azure Pipelines](https://docs.microsoft.com/en-us/azure/devops/pipelines/get-started/what-is-azure-pipelines?view=azure-devops).
-
-They can be set as top level environment variables in the build:
-```yaml
-variables:
-  <key>: '<value>'
-
-job:
-  ...
-```
-
-Or on the build task itself.
-```yaml
-steps:
-- with: MicrosoftSecurityDevOps@1
-  env:
-    <key>: '<value>'
-```
-
-Here' an example action to configure the targets CLI option for eslint:
-```yaml
-steps:
-- with: MicrosoftSecurityDevOps@1
-  env:
-    eslint_targets: '**/*.js'
-```
-
 <h2>MSDO Task Configuration</h2>
 
 ```yaml
@@ -107,6 +63,50 @@ steps:
 | --logger-show-level | GDN_RUN_LOGGERSHOWLEVEL | Prefix logger messages with the logger level name of the message [{LoggerLevel}]. Example [Warning] Microsoft MSDO partially succeeded. |
 | --logger-pipeline | GDN_RUN_LOGGERPIPELINE | Write Warnings and Errors using the Azure DevOps Pipeline Command format. |
 | --rich-exit-code | GDN_RUN_RICHEXITCODE | Return a rich exit code. |
+
+<h3>Tool options</h3>
+
+This section contains all of the direct input options to tools (aka. analyzers).
+
+There are a few ways configure tool inputs:
+
+1. Creating a **\*.gdnconfig file** to save configurations
+    1. Great for reuse between team members and local/remote runs
+    1. Can save multiple tool configurations in a single file to run all configurations. See the tool arguments section for additional details on defining .gdnconfig files.
+1. Using **environment variables**
+    1. Great for quick configurations in build pipelines
+    1. They follow the format `[GDN_]<ToolName>_<ArgumentId>`, where `GDN_` is optional and `ToolName` and `ArgumentId` are defined by the tool integration file to (*.gdntool). The MSDO configuration section outlines supported environment variables.
+
+[MSDO](https://learn.microsoft.com/azure/defender-for-cloud/azure-devops-extension) will run all applicable analyzers configured in the policy. By default, this action runs the `azuredevops` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target.
+
+<h3>How to configure tools in Azure DevOps</h3>
+
+Tool variables can be set within [Azure Pipelines](https://docs.microsoft.com/en-us/azure/devops/pipelines/get-started/what-is-azure-pipelines?view=azure-devops).
+
+They can be set as top level environment variables in the build:
+```yaml
+variables:
+  <key>: '<value>'
+
+job:
+  ...
+```
+
+Or on the build task itself.
+```yaml
+steps:
+- with: MicrosoftSecurityDevOps@1
+  env:
+    <key>: '<value>'
+```
+
+Here' an example action to configure the targets CLI option for eslint:
+```yaml
+steps:
+- with: MicrosoftSecurityDevOps@1
+  env:
+    eslint_targets: '**/*.js'
+```
 
 # Supported Tool Arguments
 ## Table of contents
