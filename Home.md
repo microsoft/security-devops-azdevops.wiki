@@ -12,10 +12,10 @@ There are a few ways configure tool inputs:
 
 1. Creating a **\*.gdnconfig file** to save configurations
     1. Great for reuse between team members and local/remote runs
-    1. Can save multiple tool configurations in a single file to run all configurations. See the tool configuration section for additional details on defining .gdnconfig files.
+    1. Can save multiple tool configurations in a single file to run all configurations. See the tool arguments section for additional details on defining .gdnconfig files.
 1. Using **environment variables**
     1. Great for quick configurations in build pipelines
-    1. They follow the format `[GDN_]<ToolName>_<ArgumentId>`, where `GDN_` is optional and `ToolName` and `ArgumentId` are defined by the tool integration file to (*.gdntool). The MSDO configuration section will cover supported environment variables.
+    1. They follow the format `[GDN_]<ToolName>_<ArgumentId>`, where `GDN_` is optional and `ToolName` and `ArgumentId` are defined by the tool integration file to (*.gdntool). The MSDO configuration section outlines supported environment variables.
 
 <h3>How to configure tools in Azure DevOps</h3>
 
