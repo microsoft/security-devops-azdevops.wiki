@@ -2,11 +2,9 @@
 
 Note: This page describes how to configure the MSDO task for Azure DevOps pipelines. For GitHub Action configuration, please see [here](https://github.com/microsoft/security-devops-action/wiki).
 
-# How to configure analyzers
+# How to the Microsoft Security DevOps (MSDO) Task
 
-[MSDO](https://learn.microsoft.com/azure/defender-for-cloud/azure-devops-extension) will run all applicable analyzers configured in the policy. By default, this action runs the `azuredevops` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target.
-
-<h2>Tool options</h2>
+<h3>Tool options</h3>
 
 This section contains all of the direct input options to tools (aka. analyzers).
 
@@ -18,6 +16,8 @@ There are a few ways configure tool inputs:
 1. Using **environment variables**
     1. Great for quick configurations in build pipelines
     1. They follow the format `[GDN_]<ToolName>_<ArgumentId>`, where `GDN_` is optional and `ToolName` and `ArgumentId` are defined by the tool integration file to (*.gdntool). The MSDO configuration section outlines supported environment variables.
+
+[MSDO](https://learn.microsoft.com/azure/defender-for-cloud/azure-devops-extension) will run all applicable analyzers configured in the policy. By default, this action runs the `azuredevops` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target.
 
 <h3>How to configure tools in Azure DevOps</h3>
 
