@@ -2,7 +2,7 @@
 
 # How to configure analyzers
 
-The [microsoft/security-devops-action](https://github.com/microsoft/security-devops-action) will run all applicable analyzers configured in the policy. By default, this action runs the `azuredevops` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target.
+MSDO (https://github.com/microsoft/security-devops-action) will run all applicable analyzers configured in the policy. By default, this action runs the `azuredevops` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target.
 
 <h2>Tool options</h2>
 
@@ -15,7 +15,7 @@ There are a few ways configure tool inputs:
     1. Can save multiple tool configurations in a single file to run all configurations with `guardian run -c <*.gdnconfig file path>`
 1. Using **environment variables**
     1. Great for quick configurations in build pipelines
-    1. They follow the format `[GDN_]<ToolName>_<ArgumentId>`, where `GDN_` is optional and `ToolName` and `ArgumentId` are defined by the tool integration file to (*.gdntool).
+    1. They follow the format `[GDN_]<ToolName>_<ArgumentId>`, where `GDN_` is optional and `ToolName` and `ArgumentId` are defined by the tool integration file to (*.gdntool). The MSDO configuration section will cover supported environment variables.
 
 <h3>How to configure tools in Azure DevOps</h3>
 
