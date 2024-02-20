@@ -2,7 +2,7 @@
 
 # How to configure analyzers
 
-MSDO (https://github.com/microsoft/security-devops-action) will run all applicable analyzers configured in the policy. By default, this action runs the `azuredevops` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target.
+[MSDO] (https://learn.microsoft.com/en-us/azure/defender-for-cloud/azure-devops-extension) will run all applicable analyzers configured in the policy. By default, this action runs the `azuredevops` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target.
 
 <h2>Tool options</h2>
 
