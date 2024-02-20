@@ -18,6 +18,8 @@ Note: This page describes how to configure the MSDO task for Azure DevOps pipeli
    # break: boolean. Optional. If true, will fail this build step if any error level results are found. Default: false.
    # publish: boolean. Optional. If true, will publish the output SARIF results file to the chosen pipeline artifact. Default: true.
    # artifactName: string. Optional. The name of the pipeline artifact to publish the SARIF result file to. Default: CodeAnalysisLogs*.
+   env:
+   # environment variable configurations. Optional.
 ```
 *Note: The artifactName 'CodeAnalysisLogs' is required for integration with [Defender for DevOps](https://aka.ms/defender-for-devops). This default value integrates with the [SARIF Scans Tab](https://marketplace.visualstudio.com/items?itemName=sariftools.scans) viewing experience.
 
