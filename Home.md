@@ -2,7 +2,7 @@
 
 Note: This page describes how to configure the MSDO task for Azure DevOps pipelines. For GitHub Action configuration, please see [here](https://github.com/microsoft/security-devops-action/wiki).
 
-# How to the Microsoft Security DevOps (MSDO) Task
+# How to Configure the Microsoft Security DevOps (MSDO) Task
 
 <h3>Tool options</h3>
 
