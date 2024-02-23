@@ -166,22 +166,18 @@ This is a command line utility for running Microsoft AntiMalware/Windows Defende
 
 | Argument name | Environment variable name | Description |
 | --- | --- | --- |
-| Function | GDN_ANTIMALWARE_FUNCTION |  |
-| Command | GDN_ANTIMALWARE_COMMAND |  |
-| ScanType | GDN_ANTIMALWARE_SCANTYPE |  |
-| ScanDirectoryOrFile | GDN_ANTIMALWARE_SCANDIRECTORYORFILE |  |
-| DisableRemediation | GDN_ANTIMALWARE_DISABLEREMEDIATION |  |
-| BootSectorScan | GDN_ANTIMALWARE_BOOTSECTORSCAN |  |
-| CommandlineArguments | GDN_ANTIMALWARE_COMMANDLINEARGUMENTS |  |
-| EnableServices | GDN_ANTIMALWARE_ENABLESERVICES |  |
-| CollectLogsOnError | GDN_ANTIMALWARE_COLLECTLOGSONERROR |  |
-| ForceSignatureUpdate | GDN_ANTIMALWARE_FORCESIGNATUREUPDATE |  |
-| SignatureUpdateUsesMMPC | GDN_ANTIMALWARE_SIGNATUREUPDATEUSESMMPC |  |
-| SignatureUpdateFailureLoggerLevel | GDN_ANTIMALWARE_SIGNATUREUPDATEFAILURELOGGERLEVEL |  |
-| SignatureFreshness | GDN_ANTIMALWARE_SIGNATUREFRESHNESS |  |
-| OutdatedSignatureLoggerLevel | GDN_ANTIMALWARE_OUTDATEDSIGNATURELOGGERLEVEL |  |
-| Output | GDN_ANTIMALWARE_OUTPUT |  |
-| LoggerLevel | GDN_ANTIMALWARE_LOGGERLEVEL |  |
+| ScanType | GDN_ANTIMALWARE_SCANTYPE | Values for ScanType are: 0 Default, according to your configuration. 1 Quick scan. 2 Full scan. 3 File and directory custom scan. |
+| ScanDirectoryOrFile | GDN_ANTIMALWARE_SCANDIRECTORYORFILE | Indicates the file or directory to be scanned. |
+| DisableRemediation | GDN_ANTIMALWARE_DISABLEREMEDIATION | If true: 1) File exclusions are ignored. 2) Archive files are scanned. 3) Actions are not applied after detection. 4) Event log entries are not written after detection. 5) Detections from the custom scan are not displayed in the user interface. 6) The console output will show the list of detections from the custom scan. |
+| BootSectorScan | GDN_ANTIMALWARE_BOOTSECTORSCAN | If true, it enables boot sector scanning. |
+| EnableServices | GDN_ANTIMALWARE_ENABLESERVICES | If true, it will try enabling the required services for Windows Update in case they are disabled. |
+| CollectLogsOnError | GDN_ANTIMALWARE_COLLECTLOGSONERROR | If true, it will collect the support files for diagnosis when an error happened. This may take several minutes. |
+| ForceSignatureUpdate | GDN_ANTIMALWARE_FORCESIGNATUREUPDATE | If true, it will force to run Signature Update. |
+| SignatureUpdateUsesMMPC | GDN_ANTIMALWARE_SIGNATUREUPDATEUSESMMPC | If true, signature update will use Microsoft Malware Protection Center to download updates. Default: false. |
+| SignatureUpdateFailureLoggerLevel | GDN_ANTIMALWARE_SIGNATUREUPDATEFAILURELOGGERLEVEL | The log level used if the signature update fails. Options include: Error, Standard, Warning.  |
+| SignatureFreshness | GDN_ANTIMALWARE_SIGNATUREFRESHNESS | The maximum allowed age for the AntiMalware signature. Options include: OneDay, TwoDays, ThreeDays, UpToDate. |
+| OutdatedSignatureLoggerLevel | GDN_ANTIMALWARE_OUTDATEDSIGNATURELOGGERLEVEL | The log level used if the signature age is older than the selected signature freshness. Options include: Error, Standard, Warning. |
+| LoggerLevel | GDN_ANTIMALWARE_LOGGERLEVEL | The log level used for all other failures. Options include: Error, Standard, Warning. |
 
 ## Bandit options
 
