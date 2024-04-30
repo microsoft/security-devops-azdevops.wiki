@@ -29,6 +29,7 @@ Note: This page describes how to configure the MSDO task for Azure DevOps pipeli
 | Argument name | Environment variable name | Description |
 | --- | --- | --- |
 | --auto | GDN_RUN_AUTO | Automatically detect what tools are applicable and then included. |
+| --blame | GDN_RUN_BLAME | Retrieve the git blame data for each security finding identified by MSDO to trace the issue to the origin. |
 | --config | GDN_RUN_CONFIG | A path to a MSDO run config file that points to the tools and command line options to run. Any number of space-delimited configs may be specified. |
 | --tool | GDN_RUN_TOOL | The name of a MSDO tool or the path to a tool configuration file to run an analysis tool. The run config info will be generated using the tool configuration's required inputs defaults. Any number of space-delimited tools may be specified. |
 | --analyze-fast | GDN_RUN_ANALYZEFAST | (Optional) Fail the entire job after one analyzer failure and do not continue to run other analyzers. Default: false |
