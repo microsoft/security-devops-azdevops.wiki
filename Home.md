@@ -23,14 +23,14 @@ Note: This page describes how to configure the MSDO task for Azure DevOps pipeli
 ```
 *Note: The artifactName 'CodeAnalysisLogs' is required for integration with [Defender for DevOps](https://aka.ms/defender-for-devops). This default value integrates with the [SARIF Scans Tab](https://marketplace.visualstudio.com/items?itemName=sariftools.scans) viewing experience.
 
-### Environment Variables
+### Task Environment Variables
 
 
 | Argument name | Environment variable name | Description |
 | --- | --- | --- |
 | --auto | GDN_RUN_AUTO | Automatically detect what tools are applicable and then included. |
 | --blame | GDN_RUN_BLAME | Retrieve the git blame data for each security finding identified by MSDO to trace the issue to the origin. Default is false.|
-| --config | GDN_RUN_CONFIG | A path to a MSDO run config file that points to the tools and command line options to run. Any number of space-delimited configs may be specified. |
+| --config | GDN_RUN_CONFIG | A path to a MSDO run gdnconfig file that points to the tools and command line options to run. Any number of space-delimited configs may be specified. |
 | --tool | GDN_RUN_TOOL | The name of a MSDO tool or the path to a tool configuration file to run an analysis tool. The run config info will be generated using the tool configuration's required inputs defaults. Any number of space-delimited tools may be specified. |
 | --analyze-fast | GDN_RUN_ANALYZEFAST | (Optional) Fail the entire job after one analyzer failure and do not continue to run other analyzers. Default: false |
 | --break-fast | GDN_RUN_BREAKFAST | (Optional) Break will stop and return after finding the first breaking result. The --update-baseline and --export-breaking-results-to-file options are incompatible with this option. Default: false |
@@ -82,7 +82,7 @@ There are a few ways configure tool inputs:
 
 [MSDO](https://learn.microsoft.com/azure/defender-for-cloud/azure-devops-extension) will run all applicable analyzers configured in the policy. By default, this action runs the `azuredevops` policy. If a file is found that MSDO has an analyzer for, it runs the analyzer with default settings against the target.
 
-<h3>How to configure tools in Azure DevOps</h3>
+<h3>Configuring environment variables for specific tools in Azure DevOps</h3>
 
 Tool variables can be set within [Azure Pipelines](https://docs.microsoft.com/en-us/azure/devops/pipelines/get-started/what-is-azure-pipelines?view=azure-devops).
 
@@ -117,6 +117,7 @@ steps:
 1. [AntiMalware](#AntiMalware-options)
 1. [Bandit](#Bandit-options)
 1. [BinSkim](#BinSkim-options)
+1. [Checkov](#Checkov-options)
 1. [ESLint](#ESLint-options)
 1. [TemplateAnalyzer](#TemplateAnalyzer-options)
 1. [Terrascan](#Terrascan-options)
@@ -324,6 +325,84 @@ A portable executable scanner that validates compiler/linker settings and other 
 | Minify | GDN_BINSKIM_MINIFY | Produce compact JSON output (all white space removed) rather than pretty-printed output. |
 | SarifOutputVersion | GDN_BINSKIM_SARIFOUTPUTVERSION | The SARIF version of the output log file. Valid values are OneZeroZero and Current. |
 | Threads | GDN_BINSKIM_THREADS | A count of threads that should be used for multithreaded operations. |
+
+## Checkov options
+
+**Short description:**  
+An Infrastructure-as-Code (IaC) security analyzer for multi-cloud template types.
+
+**Long description:**  
+Checkov is a static code analysis tool for infrastructure as code (IaC).
+
+It scans cloud infrastructure provisioned using Terraform, Terraform plan, Cloudformation, AWS SAM, Kubernetes, Helm charts, Kustomize, Dockerfile, Serverless, Bicep, OpenAPI or ARM Templates and detects security and compliance misconfigurations using graph-based scanning.
+
+<h3>Checkov gdnconfig sample</h3>
+
+```json
+{
+  "tools": [
+    {
+      "tool": {
+        "name": "Checkov",
+        "version": "Latest"
+      },
+      "arguments": {
+        "SkipPath": "",
+        "Directory": "",
+        "File": "",
+        "ExternalChecksDir": "",
+        "List": "true",
+        "Framework": "",
+        "SkipFramework": "",
+        "Check": "",
+        "SkipCheck": "",
+        "HardFailOn": "",
+        "DownloadExternalModules": "",
+        "ExternalModulesDownloadPath": "",
+        "ConfigFile": "",
+        "CreateConfig": "",
+        "ShowConfig": "true",
+        "CreateBaseLine": "",
+        "Baseline": "",
+        "NoFailOnCrash": "",
+        "EnableSecretScanAllFiles": "false",
+        "BlockListSecretScan": "",
+        "Quiet": "false",
+        "Help": "",
+        "Version": ""
+      }
+    }
+  ]
+}
+```
+
+<h3>Checkov Environment Variables</h3>
+
+| Argument name | Environment variable name | Description |
+| --- | --- | --- |
+| SkipPath | GDN_CHECKOV_SKIPPATH | Path (file or directory) to skip, using regular expression logic, relative to the current working directory. Word boundaries are not implicit; i.e., specifying “dir1” will skip any directory or subdirectory named “dir1”. Can be specified multiple times. |
+| Directory | GDN_CHECKOV_DIRECTORY | IaC root directory (can not be used together with --file). |
+| File | GDN_CHECKOV_FILE | File to scan (can not be used together with --directory). With this option, Checkov will attempt to filter the runners based on the file type. For example, if you specify a “.tf” file, only the terraform and secrets frameworks will be included. You can further limit this (e.g., skip secrets) by using the --skip-framework argument. |
+| ExternalChecksDir | GDN_CHECKOV_EXTERNALCHECKSDIR | Directory for custom checks to be loaded. Can be repeated. |
+| List | GDN_CHECKOV_LIST | List all checks that Checkov is scanning for. |
+| Framework | GDN_CHECKOV_FRAMEWORK | Filter scan to run only on specific infrastructure code frameworks. |
+| SkipFramework | GDN_CHECKOV_SKIPFRAMEWORK | Filter scan to skip specific infrastructure as code frameworks. This will be included automatically for some frameworks if system dependencies are missing. Add multiple frameworks using spaces. |
+| Check | GDN_CHECKOV_CHECK | Checks to run; any other checks will be skipped. Enter one or more items separated by commas. Each item will be a Checkov check ID (CKV_AWS_123). |
+| SkipCheck | GDN_CHECKOV_SKIPCHECK | Checks to skip; any other checks will not be run. Enter one or more items separated by commas. Each item will be a Checkov check ID |
+| HardFailOn | GDN_CHECKOV_HARDFAILON | Exits with a non-zero exit code for specified checks. Enter one or more items separated by commas. Each item will be a Checkov check ID (CKV_AWS_123). --hard-fail-on takes precedence in a tie with skip check. |
+| DownloadExternalModules | GDN_CHECKOV_DOWNLOADEXTERNALMODULES | Download external terraform modules from public git repositories and terraform registry |
+| ExternalModulesDownloadPath | GDN_CHECKOV_EXTERNALMODULESDOWNLOADPATH | Set the path for the download external terraform modules. |
+| ConfigFile | GDN_CHECKOV_CONFIGFILE | Path to the Checkov configuration YAML file. |
+| CreateConfig | GDN_CHECKOV_CREATECONFIG | Takes the current command line args and writes them out to a config file at the given path. |
+| ShowConfig | GDN_CHECKOV_SHOWCONFIG | Prints all args and config settings and where they came from (e.g., command line, config file, environment variable or default). |
+| CreateBaseLine | GDN_CHECKOV_CREATEBASELINE | Alongside outputting the findings, save all results to .checkov.baseline file so future runs will not re-flag the same noise. Works only with --directory flag. |
+| Baseline | GDN_CHECKOV_BASELINE | Use a .checkov.baseline file to compare current results with a known baseline. Report will include only failed checks that are new with respect to the provided baseline. |
+| NoFailOnCrash | GDN_CHECKOV_NOFAILONCRASH | Return exit code 0 instead of 2 which indicates a failure in the integration with the platform. |
+| EnableSecretScanAllFiles | GDN_CHECKOV_ENABLESECRETSCANALLFILES | Enable secret scan to scan all type of file. |
+| BlockListSecretScan | GDN_CHECKOV_BLOCKLISTSECRETSCAN | List of files to filter out in the secret scanner. |
+| Quiet | GDN_CHECKOV_QUIET | For the CLI output, display only failed checks. Also disables progress bars. |
+| Help | GDN_CHECKOV_HELP | show a help message and exit. |
+| Version | GDN_CHECKOV_VERSION | show program's version number and exit |
 
 ## ESLint options
 
