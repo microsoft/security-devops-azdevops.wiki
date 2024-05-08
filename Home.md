@@ -67,7 +67,7 @@ Note: This page describes how to configure the MSDO task for Azure DevOps pipeli
 | --logger-pipeline | GDN_RUN_LOGGERPIPELINE | Write Warnings and Errors using the Azure DevOps Pipeline Command format. |
 | --rich-exit-code | GDN_RUN_RICHEXITCODE | Return a rich exit code. |
 
-<h3>Tool options</h3>
+<h3>Tool configuration options</h3>
 
 This section contains all of the direct input options to tools (aka. analyzers).
 
