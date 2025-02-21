@@ -66,6 +66,8 @@ Note: This page describes how to configure the MSDO task for Azure DevOps pipeli
 | --logger-show-level | GDN_RUN_LOGGERSHOWLEVEL | Prefix logger messages with the logger level name of the message [{LoggerLevel}]. Example [Warning] Microsoft MSDO partially succeeded. |
 | --logger-pipeline | GDN_RUN_LOGGERPIPELINE | Write Warnings and Errors using the Azure DevOps Pipeline Command format. |
 | --rich-exit-code | GDN_RUN_RICHEXITCODE | Return a rich exit code. |
+| --succeed-on-no-tools| GDN_RUN_SUCCEEDONNOTOOLS | Exit with a success code in the event no applicable tools are found. |
+| --include-failed-tools| GDN_RUN_INCLUDEFAILEDTOOLS | Configures MSDO to include failed tool executions in the resulting sarif output. |
 
 <h3>Tool configuration options</h3>
 
