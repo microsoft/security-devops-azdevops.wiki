@@ -148,7 +148,6 @@ This is a command line utility for running Microsoft AntiMalware/Windows Defende
         "Command": "scan",
         "ScanType": 3,
         "ScanDirectoryOrFile": "$(WorkingDirectory)",
-        "DisableRemediation": true,
         "BootSectorScan": "false",
         "CommandlineArguments": "",
         "EnableServices": "false",
@@ -172,7 +171,6 @@ This is a command line utility for running Microsoft AntiMalware/Windows Defende
 | --- | --- | --- |
 | ScanType | GDN_ANTIMALWARE_SCANTYPE | Values for ScanType are: 0 Default, according to your configuration. 1 Quick scan. 2 Full scan. 3 File and directory custom scan. |
 | ScanDirectoryOrFile | GDN_ANTIMALWARE_SCANDIRECTORYORFILE | Indicates the file or directory to be scanned. |
-| DisableRemediation | GDN_ANTIMALWARE_DISABLEREMEDIATION | If true: 1) File exclusions are ignored. 2) Archive files are scanned. 3) Actions are not applied after detection. 4) Event log entries are not written after detection. 5) Detections from the custom scan are not displayed in the user interface. 6) The console output will show the list of detections from the custom scan. |
 | BootSectorScan | GDN_ANTIMALWARE_BOOTSECTORSCAN | If true, it enables boot sector scanning. |
 | EnableServices | GDN_ANTIMALWARE_ENABLESERVICES | If true, it will try enabling the required services for Windows Update in case they are disabled. |
 | CollectLogsOnError | GDN_ANTIMALWARE_COLLECTLOGSONERROR | If true, it will collect the support files for diagnosis when an error happened. This may take several minutes. |
