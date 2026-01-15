@@ -660,6 +660,7 @@ A Simple and Comprehensive Vulnerability Scanner for Containers and other Artifa
         "ListAllPackages": "",
         "SkipFiles": "",
         "SkipDirectories": "",
+        "Scanners": "vuln",
         "CacheBackend": "",
         "ClientServerToken": "",
         "ClientServerTokenHeader": "",
@@ -697,6 +698,7 @@ A Simple and Comprehensive Vulnerability Scanner for Containers and other Artifa
 | ListAllPackages | GDN_TRIVY_LISTALLPACKAGES | List all packages used, whether they have vulnerabilities or not. |
 | SkipFiles | GDN_TRIVY_SKIPFILES | Paths to files to skip. If you wish to ignore entire directories, use the skip directories option. This does not support complex matching patterns. |
 | SkipDirectories | GDN_TRIVY_SKIPDIRECTORIES | Paths to directories to ignore. If you wish to ignore single files while scanning others in the same directory, use the skip files option. This does not support complex matching patterns. |
+| Scanners | GDN_TRIVY_SCANNERS | Type of security issues to detect. Available options are: vuln, config, secret, license. Multiple scanners may be specified by separating them with a comma. The default is vuln. |
 | CacheBackend | GDN_TRIVY_CACHEBACKEND | Location of the cache backend resource. Does not work with client action. |
 | ClientServerToken | GDN_TRIVY_CLIENTSERVERTOKEN | Token to authenticate to a server. Only works with client or server actions. |
 | ClientServerTokenHeader | GDN_TRIVY_CLIENTSERVERTOKENHEADER | Header to use when sending or expecting the token to authenticate to a server. Only works with client or server actions. |
