@@ -348,7 +348,7 @@ It scans cloud infrastructure provisioned using Terraform, Terraform plan, Cloud
       },
       "arguments": {
         "SkipPath": "",
-        "Directory": "",
+        "TargetDirectory": "",
         "File": "",
         "ExternalChecksDir": "",
         "List": "true",
@@ -381,7 +381,7 @@ It scans cloud infrastructure provisioned using Terraform, Terraform plan, Cloud
 | Argument name | Environment variable name | Description |
 | --- | --- | --- |
 | SkipPath | GDN_CHECKOV_SKIPPATH | Path (file or directory) to skip, using regular expression logic, relative to the current working directory. Word boundaries are not implicit; i.e., specifying “dir1” will skip any directory or subdirectory named “dir1”. Can be specified multiple times. |
-| Directory | GDN_CHECKOV_TARGETDIRECTORY | IaC root directory (can not be used together with --file). |
+| TargetDirectory | GDN_CHECKOV_TARGETDIRECTORY | IaC root directory (can not be used together with --file). |
 | File | GDN_CHECKOV_FILE | File to scan (can not be used together with --directory). With this option, Checkov will attempt to filter the runners based on the file type. For example, if you specify a “.tf” file, only the terraform and secrets frameworks will be included. You can further limit this (e.g., skip secrets) by using the --skip-framework argument. |
 | ExternalChecksDir | GDN_CHECKOV_EXTERNALCHECKSDIR | Directory for custom checks to be loaded. Can be repeated. |
 | List | GDN_CHECKOV_LIST | List all checks that Checkov is scanning for. |
